@@ -2,7 +2,7 @@ class OwoIfier < Formula
   desc "Owo-ifies your typing, system-wide — menu bar tray app"
   homepage "https://github.com/Jasonilization/owo-ifier"
   url "https://github.com/Jasonilization/owo-ifier/archive/refs/tags/v1.0.1.tar.gz"
-  sha256 "428976a63fa85bb00bc7c6f5057439f1b253f593ddc92719d0a4da348452fbb9"
+  sha256 "a25f9f403db5f77b0c554466f992cee62e7c42d6ac8a4c79358eee82d8126e96"
   license "MIT"
 
   depends_on "python@3.13"
