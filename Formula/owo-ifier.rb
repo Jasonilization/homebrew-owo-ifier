@@ -9,14 +9,22 @@ class OwoIfier < Formula
   depends_on "python@3.13"
 
   def install
-    venv = virtualenv_create(libexec/"venv", "python3.13")
     (libexec/"lib").install Dir["*"]
-    Dir.chdir(libexec/"lib") do
-      system libexec/"venv"/"bin/pip", "install", "-r", "requirements.txt"
-    end
+    # deps install on first launch (user context) — brew's build sandbox
+    # blocks network, so pip can't run during install. same story as the
+    # dmg / run.command paths: one-time bootstrap, zero persistence.
+    py = Formula["python@3.13"].opt_bin/"python3.13"
     (bin/"owo-ifier").write <<~EOS
       #!/bin/bash
-      exec "#{libexec}/venv/bin/python" "#{libexec}/lib/owo_tray.py" "$@"
+      RES="#{libexec}/lib"
+      VENV="$HOME/Library/Application Support/owo-ifier/venv"
+      PY="$VENV/bin/python"
+      if [ ! -x "$PY" ]; then
+        mkdir -p "$(dirname "$VENV")"
+        "#{py}" -m venv "$VENV"
+        "$PY" -m pip install -q --disable-pip-version-check -r "$RES/requirements.txt"
+      fi
+      exec "$PY" "$RES/owo_tray.py" "$@"
     EOS
   end
 
