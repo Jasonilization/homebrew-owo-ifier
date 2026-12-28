@@ -10,8 +10,10 @@ class OwoIfier < Formula
 
   def install
     venv = virtualenv_create(libexec/"venv", "python3.13")
-    system libexec/"venv"/"bin/pip", "install", "-r", "requirements.txt"
-    (libexec/"lib").install Dir["*"] - [libexec/"lib/venv"]
+    (libexec/"lib").install Dir["*"]
+    Dir.chdir(libexec/"lib") do
+      system libexec/"venv"/"bin/pip", "install", "-r", "requirements.txt"
+    end
     (bin/"owo-ifier").write <<~EOS
       #!/bin/bash
       exec "#{libexec}/venv/bin/python" "#{libexec}/lib/owo_tray.py" "$@"
