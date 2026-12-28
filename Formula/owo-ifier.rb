@@ -2,8 +2,8 @@ class OwoIfier < Formula
   include Language::Python::Virtualenv
   desc "Owo-ifies your typing, system-wide — menu bar tray app"
   homepage "https://github.com/Jasonilization/owo-ifier"
-  url "https://github.com/Jasonilization/owo-ifier/archive/refs/tags/v1.0.1.tar.gz"
-  sha256 "a25f9f403db5f77b0c554466f992cee62e7c42d6ac8a4c79358eee82d8126e96"
+  url "https://github.com/Jasonilization/owo-ifier/archive/refs/tags/v1.0.2.tar.gz"
+  sha256 "c0b4d73182d81403ac796a5979bf227c4e9dba769a20255b1cbce85b75f3d65e"
   license "MIT"
 
   depends_on "python@3.12"
