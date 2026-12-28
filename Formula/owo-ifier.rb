@@ -1,4 +1,4 @@
-class Owoifier < Formula
+class OwoIfier < Formula
   desc "Owo-ifies your typing, system-wide — menu bar tray app"
   homepage "https://github.com/Jasonilization/owo-ifier"
   url "https://github.com/Jasonilization/owo-ifier/archive/refs/tags/v1.0.1.tar.gz"
