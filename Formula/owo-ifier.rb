@@ -6,14 +6,14 @@ class OwoIfier < Formula
   sha256 "a25f9f403db5f77b0c554466f992cee62e7c42d6ac8a4c79358eee82d8126e96"
   license "MIT"
 
-  depends_on "python@3.13"
+  depends_on "python@3.12"
 
   def install
     (libexec/"lib").install Dir["*"]
     # deps install on first launch (user context) — brew's build sandbox
     # blocks network, so pip can't run during install. same story as the
     # dmg / run.command paths: one-time bootstrap, zero persistence.
-    py = Formula["python@3.13"].opt_bin/"python3.13"
+    py = Formula["python@3.12"].opt_bin/"python3.12"
     (bin/"owo-ifier").write <<~EOS
       #!/bin/bash
       RES="#{libexec}/lib"
